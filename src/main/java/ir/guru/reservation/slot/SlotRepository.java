@@ -8,16 +8,15 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Repository
-interface AvailableSlotRepository extends CrudRepository<AvailableSlot, Long> {
+interface SlotRepository extends CrudRepository<Slot, SlotId> {
 
-    List<AvailableSlot> findTop20ByReservedFalseOrderByStartTimeAsc();
+    Set<Slot> findTop20ByReservedFalseOrderByStartTimeAsc();
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "5000"))
-    Optional<AvailableSlot> findFirstByStartTimeGreaterThanEqualAndReservedFalseOrderByStartTimeAsc(
-            LocalDateTime startTime);
+    Optional<Slot> findFirstByStartTimeGreaterThanEqualAndReservedFalseOrderByStartTimeAsc(LocalDateTime startTime);
 }
