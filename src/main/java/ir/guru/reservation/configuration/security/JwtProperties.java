@@ -8,9 +8,11 @@ import java.util.Base64;
 
 @ConfigurationProperties(prefix = "application.security.jwt")
 public record JwtProperties(
-        @NotBlank(message = "jwt.validation.secret.required") String secret,
+        @NotBlank(message = "jwt.validation.secret.required")
+        String secret,
 
-        @NotBlank(message = "jwt.validation.expiration.required") String expiration) {
+        @NotBlank(message = "jwt.validation.expiration.required")
+        String expiration) {
 
     public Duration expirationDuration() {
         return Duration.parse(expiration);

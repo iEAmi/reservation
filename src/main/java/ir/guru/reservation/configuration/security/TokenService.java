@@ -17,10 +17,9 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class TokenService {
-
+    private final Clock clock;
     private final JwtEncoder jwtEncoder;
     private final JwtProperties properties;
-    private final Clock clock;
 
     public String generateToken(final Authentication authentication) {
         final var now = clock.instant();

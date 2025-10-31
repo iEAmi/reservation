@@ -46,8 +46,11 @@ final class AuthController {
     }
 
     private record LoginRequest(
-            @JsonProperty("username") @NotBlank(message = "auth.validation.username.required") String username,
-            @JsonProperty("password") @NotBlank(message = "auth.validation.password.required") String password) {}
+            @JsonProperty("username") @NotBlank(message = "auth.validation.username.required")
+            String username,
+
+            @JsonProperty("password") @NotBlank(message = "auth.validation.password.required")
+            String password) {}
 
     private record TokenResponse(
             @JsonProperty("accessToken") String accessToken,
