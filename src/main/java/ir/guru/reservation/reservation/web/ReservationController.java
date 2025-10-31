@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @RestController
 @Tag(name = "Reservations")
@@ -48,16 +47,12 @@ final class ReservationController {
         }
     }
 
-    @GetMapping("/slots")
-    private AvailableSlotsResponse listAvailableSlots() {
-        final var slots = reservationService.getUpcomingSlots();
-        return AvailableSlotsResponse.from(slots);
-    }
-
     private record CreateReservationRequest(
             @JsonProperty("preferredStartTime")
             @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-            @FutureOrPresent(message = "reservation.validation.preferredStartTime.futureOrPresent") @Nullable LocalDateTime preferredStartTime) {}
+            @FutureOrPresent(message = "reservation.validation.preferredStartTime.futureOrPresent")
+            @Nullable
+            LocalDateTime preferredStartTime) {}
 
     private record ReservationResponse(
             @JsonProperty("reservationId") Long reservationId,
@@ -73,25 +68,6 @@ final class ReservationController {
                     view.startTime(),
                     view.endTime(),
                     view.status().name());
-        }
-    }
-
-    private record AvailableSlotsResponse(
-            @JsonProperty("slots") List<SlotResponse> slots) {
-
-        private static AvailableSlotsResponse from(final AvailableSlotsXerox view) {
-            final var slots = view.slots().stream().map(SlotResponse::from).toList();
-            return new AvailableSlotsResponse(slots);
-        }
-
-        private record SlotResponse(
-                @JsonProperty("slotId") Long slotId,
-                @JsonProperty("startTime") LocalDateTime startTime,
-                @JsonProperty("endTime") LocalDateTime endTime) {
-
-            private static SlotResponse from(final SlotXerox view) {
-                return new SlotResponse(view.slotId(), view.startTime(), view.endTime());
-            }
         }
     }
 }
