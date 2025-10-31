@@ -18,18 +18,18 @@ import java.time.LocalDateTime;
 @SequenceGenerator(name = "users_seq", sequenceName = "users_seq", allocationSize = 1)
 class User {
 
-    @Id
+    @EmbeddedId
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "users_seq")
     @Column(name = "id", nullable = false)
-    private Long id;
+    private UserId id;
 
-    @Column(name = "username", nullable = false, unique = true, length = 255)
+    @Column(name = "username", nullable = false, unique = true)
     private Username username;
 
-    @Column(name = "email", nullable = false, unique = true, length = 255)
+    @Column(name = "email", nullable = false, unique = true)
     private EmailAddress email;
 
-    @Column(name = "password", nullable = false, length = 255)
+    @Column(name = "password", nullable = false)
     private Password password;
 
     @CreationTimestamp
@@ -40,8 +40,9 @@ class User {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    public static User create(final Username username, final EmailAddress email, final Password password) {
-        return new User(null, username, email, password, null, null);
+    static User create(final Username username, final EmailAddress email, final Password password) {
+        final var now = LocalDateTime.now();
+        return new User(null, username, email, password, now, now);
     }
 
     public void changePassword(final Password newPassword) {
