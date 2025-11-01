@@ -7,15 +7,17 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-final class ReserveNearestAvailableSlotService {
+class ReserveNearestAvailableSlotService {
     private final Clock clock;
     private final FindSlotsOperations findSlotsOperations;
     private final SlotRepository slotRepository;
     private final UserAvailabilityValidator userAvailabilityValidator;
 
+    @Transactional
     public SlotId reserveNearestAvailableSlot(final UserId userId, @Nullable final LocalDateTime preferredStartTime)
             throws UserAvailabilityValidator.UserAvailableException, NoAvailableSlotException {
         userAvailabilityValidator.guardAgainstNotAvailableUser(userId);
