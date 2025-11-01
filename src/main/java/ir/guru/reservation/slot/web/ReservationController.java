@@ -38,7 +38,7 @@ final class ReservationController {
     }
 
     private record ReserveRequest(
-            @NotNull(message = "slots.reserve.null_userId") @JsonProperty("preferredStartTime")
+            @NotNull(message = "slots.reserve.null_userId") @JsonProperty("userId")
             UserId userId,
 
             @FutureOrPresent(message = "slots.reserve.preferredStartTime_futureOrPresent")

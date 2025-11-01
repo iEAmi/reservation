@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Slots")
 @RequestMapping("/v1/api/slots")
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-final class SlotController {
+final class AvailableSlotController {
     private final SlotFacade slotFacade;
 
     @GetMapping
