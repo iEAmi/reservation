@@ -1,10 +1,9 @@
 package ir.guru.reservation.configuration.security;
 
 import jakarta.validation.constraints.NotBlank;
-import org.springframework.boot.context.properties.ConfigurationProperties;
-
 import java.time.Duration;
 import java.util.Base64;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "application.security.jwt")
 public record JwtProperties(

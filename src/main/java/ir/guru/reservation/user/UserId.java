@@ -1,14 +1,14 @@
 package ir.guru.reservation.user;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import jakarta.persistence.Embeddable;
+import java.io.Serializable;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldNameConstants;
-
-import java.io.Serializable;
 
 @Embeddable
 @EqualsAndHashCode
@@ -18,7 +18,8 @@ import java.io.Serializable;
 public final class UserId implements Serializable {
     private long id;
 
-    static UserId fromLong(long id) {
+    @JsonCreator
+    public static UserId fromLong(long id) {
         return new UserId(id);
     }
 

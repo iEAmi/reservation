@@ -3,27 +3,27 @@ package ir.guru.reservation.slot.web;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import ir.guru.reservation.slot.AvailableSlotsXerox;
-import ir.guru.reservation.slot.FindSlotsOperations;
+import ir.guru.reservation.slot.SlotFacade;
+import ir.guru.reservation.slot.SlotId;
 import ir.guru.reservation.slot.SlotXerox;
+import java.time.LocalDateTime;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
 @RestController
 @Tag(name = "Slots")
 @RequestMapping("/v1/api/slots")
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class SlotController {
-    private final FindSlotsOperations findSlotsOperations;
+    private final SlotFacade slotFacade;
 
     @GetMapping
     private AvailableSlotsResponse availableSlots() {
-        final var slots = findSlotsOperations.getAvailableSlots();
+        final var slots = slotFacade.getAvailableSlots();
         return AvailableSlotsResponse.from(slots);
     }
 
@@ -36,7 +36,7 @@ final class SlotController {
         }
 
         private record SlotResponse(
-                @JsonProperty("slotId") Long slotId,
+                @JsonProperty("id") SlotId id,
                 @JsonProperty("startTime") LocalDateTime startTime,
                 @JsonProperty("endTime") LocalDateTime endTime) {
 

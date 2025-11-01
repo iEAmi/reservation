@@ -1,15 +1,14 @@
 package ir.guru.reservation.slot;
 
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
@@ -31,7 +30,7 @@ final class SlotDataInitializer implements CommandLineRunner {
             final var dayStart = base.plusDays(day);
             for (var hour = 0; hour < 8; hour++) {
                 final var start = dayStart.plusHours(hour);
-                slots.add(Slot.create(start, start.plusHours(1)));
+                slots.add(Slot.newAvailable(start, start.plusHours(1)));
             }
         }
 

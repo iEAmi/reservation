@@ -1,8 +1,8 @@
 package ir.guru.reservation.slot;
 
-import java.util.Set;
-
 import static java.util.stream.Collectors.toSet;
+
+import java.util.Set;
 
 public record AvailableSlotsXerox(Set<SlotXerox> slots) {
 
