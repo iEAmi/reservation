@@ -77,7 +77,6 @@ SELECT s FROM Slot s WHERE s.startTime >= :startTime AND s.reserved = FALSE ORDE
         if (updated == 0) throw new NoAvailableSlotException(effectiveStartTime);
 
         slot.reserve(userId);
-        slotRepository.save(slot);
         return slot.getId();
     }
 

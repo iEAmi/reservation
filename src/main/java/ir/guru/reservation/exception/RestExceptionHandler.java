@@ -52,6 +52,7 @@ final class RestExceptionHandler {
 
     @ExceptionHandler(Throwable.class)
     private ResponseEntity<ErrorResponse> handleGeneric(final Throwable ex) {
+        ex.printStackTrace();
         final var message =
                 messageSource.getMessage("error.internal", null, ex.getMessage(), LocaleContextHolder.getLocale());
 
