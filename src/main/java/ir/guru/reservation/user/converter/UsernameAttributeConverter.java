@@ -8,7 +8,6 @@ import org.springframework.lang.Nullable;
 @Converter(autoApply = true)
 final class UsernameAttributeConverter implements AttributeConverter<Username, String> {
 
-    // TODO: write test
     @Override
     public @Nullable String convertToDatabaseColumn(final @Nullable Username attribute) {
         return attribute != null ? attribute.toString() : null;

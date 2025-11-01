@@ -11,7 +11,6 @@ import lombok.RequiredArgsConstructor;
 public final class Username {
     private final String value;
 
-    // TODO: write test
     @JsonCreator
     public static Username fromString(final String rawValue) {
         if (rawValue.isBlank()) throw new IllegalArgumentException("Username is required");
@@ -20,7 +19,6 @@ public final class Username {
         return new Username(normalized);
     }
 
-    // TODO: write test
     @JsonValue
     @Override
     public String toString() {

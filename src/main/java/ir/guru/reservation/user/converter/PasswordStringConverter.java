@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 @Component
 final class PasswordStringConverter implements Converter<String, Password> {
 
-    // TODO: write test
     @Override
     public Password convert(final String source) {
         return Password.fromString(source);

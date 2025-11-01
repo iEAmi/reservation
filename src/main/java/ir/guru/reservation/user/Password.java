@@ -11,7 +11,6 @@ import lombok.RequiredArgsConstructor;
 public final class Password {
     private final String value;
 
-    // TODO: write test
     @JsonCreator
     public static Password fromString(final String rawValue) {
         if (rawValue.isBlank()) throw new IllegalArgumentException("Password is required");
@@ -19,7 +18,6 @@ public final class Password {
         return new Password(rawValue);
     }
 
-    // TODO: write test
     @JsonValue
     @Override
     public String toString() {

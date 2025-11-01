@@ -8,11 +8,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 final class UseFacadeValidator implements UserAvailabilityValidator {
     private final UserFacade userFacade;
 
-    // TODO: write test
     @Override
     public void guardAgainstNotAvailableUser(final UserId userId) throws UserAvailableException {
         final var isUserAvailable = userFacade.availableById(userId);

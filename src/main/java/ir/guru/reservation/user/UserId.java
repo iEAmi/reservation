@@ -18,7 +18,6 @@ import lombok.experimental.FieldNameConstants;
 public final class UserId implements Serializable {
     private long id;
 
-    // TODO: write test
     @JsonCreator
     public static UserId fromLong(long id) {
         return new UserId(id);
@@ -29,7 +28,6 @@ public final class UserId implements Serializable {
         return id;
     }
 
-    // TODO: write test
     @Override
     public String toString() {
         return String.valueOf(id);
