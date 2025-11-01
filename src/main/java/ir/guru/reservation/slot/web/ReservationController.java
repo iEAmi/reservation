@@ -13,17 +13,18 @@ import java.time.LocalDateTime;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.lang.Nullable;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@Tag(name = "Reservations")
+@Tag(name = "Slots")
 @RequestMapping("/v1/api/slots")
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class ReservationController {
     private final SlotFacade slotFacade;
 
-    @PostMapping("/reserve")
+    @PostMapping(value = "/reserve",consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     private ReserveResponse reserve(@Valid @RequestBody final ReserveRequest request) {
         try {

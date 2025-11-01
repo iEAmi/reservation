@@ -13,7 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@Tag(name = "Reservations")
+@Tag(name = "Slots")
 @RequestMapping("/v1/api/slots")
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class CancelReservationController {
