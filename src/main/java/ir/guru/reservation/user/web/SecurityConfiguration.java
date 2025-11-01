@@ -25,7 +25,7 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtGra
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
-@Configuration(proxyBeanMethods = false)
+@Configuration(proxyBeanMethods = false,value = "slotSecurityConfiguration")
 final class SecurityConfiguration {
 
     @Bean
