@@ -19,9 +19,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
-@Tag(name = "Authentication")
-@RequestMapping("/api/auth")
+//@RestController
+//@Tag(name = "Authentication")
+//@RequestMapping("/api/auth")
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class AuthController {
     private final TokenService tokenService;

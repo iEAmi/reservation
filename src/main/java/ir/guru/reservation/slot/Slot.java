@@ -15,7 +15,7 @@ import org.springframework.lang.Nullable;
 @Getter(AccessLevel.PACKAGE)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@SequenceGenerator(name = "slots_seq", sequenceName = "slots_seq", allocationSize = 1)
+@SequenceGenerator(name = "slots_id_seq", sequenceName = "slots_id_seq", allocationSize = 1)
 @NamedEntityGraphs({
     @NamedEntityGraph(name = Slot.Graphs.WITH__RESERVATION, attributeNodes = @NamedAttributeNode("reservation"))
 })
@@ -26,7 +26,7 @@ class Slot {
     }
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "slots_seq")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "slots_id_seq")
     @Column(name = "id", nullable = false)
     private SlotId id;
 
@@ -36,7 +36,7 @@ class Slot {
     @Column(name = "end_time", nullable = false)
     private LocalDateTime endTime;
 
-    @OneToOne(fetch = FetchType.EAGER, mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(fetch = FetchType.EAGER, mappedBy = "slot", cascade = CascadeType.ALL, orphanRemoval = true)
     @PrimaryKeyJoinColumn
     private @Nullable Reservation reservation;
 

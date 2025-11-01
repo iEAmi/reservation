@@ -25,75 +25,75 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtGra
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
-@Configuration(proxyBeanMethods = false,value = "slotSecurityConfiguration")
+@Configuration(proxyBeanMethods = false,value = "userSecurityConfiguration")
 final class SecurityConfiguration {
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(final HttpSecurity http, final JwtDecoder jwtDecoder)
-            throws Exception {
-        final var h2ConsoleMatcher = PathRequest.toH2Console();
-        final RequestMatcher authMatcher = request -> {
-            final var uri = request.getRequestURI();
-            return uri != null && uri.startsWith("/api/auth/");
-        };
-
-        http.csrf(csrf -> csrf.ignoringRequestMatchers(h2ConsoleMatcher, authMatcher))
-                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/login")
-                        .permitAll()
-                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/api/docs/**")
-                        .permitAll()
-                        .requestMatchers("/actuator/health")
-                        .permitAll()
-                        .requestMatchers(h2ConsoleMatcher)
-                        .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/reservations/slots")
-                        .permitAll()
-                        .anyRequest()
-                        .authenticated())
-                .oauth2ResourceServer(resourceServer -> resourceServer
-                        .jwt(jwt -> jwt.decoder(jwtDecoder).jwtAuthenticationConverter(jwtAuthenticationConverter()))
-                        .authenticationEntryPoint((request, response, authException) ->
-                                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED)))
-                .httpBasic(httpBasic -> httpBasic.disable())
-                .formLogin(form -> form.disable());
-
-        return http.build();
-    }
-
-    @Bean
-    public JwtDecoder jwtDecoder(final JwtProperties properties) {
-        final SecretKey secretKey = new SecretKeySpec(properties.secretBytes(), "HmacSHA256");
-        return NimbusJwtDecoder.withSecretKey(secretKey)
-                .macAlgorithm(MacAlgorithm.HS256)
-                .build();
-    }
-
-    @Bean
-    public JwtEncoder jwtEncoder(final JwtProperties properties) {
-        return new NimbusJwtEncoder(new ImmutableSecret<>(properties.secretBytes()));
-    }
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public AuthenticationManager authenticationManager(final AuthenticationConfiguration configuration)
-            throws Exception {
-        return configuration.getAuthenticationManager();
-    }
-
-    @Bean
-    public JwtAuthenticationConverter jwtAuthenticationConverter() {
-        final var authoritiesConverter = new JwtGrantedAuthoritiesConverter();
-        authoritiesConverter.setAuthoritiesClaimName("roles");
-        authoritiesConverter.setAuthorityPrefix("");
-
-        final var converter = new JwtAuthenticationConverter();
-        converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
-        return converter;
-    }
+//    @Bean
+//    public SecurityFilterChain securityFilterChain(final HttpSecurity http, final JwtDecoder jwtDecoder)
+//            throws Exception {
+//        final var h2ConsoleMatcher = PathRequest.toH2Console();
+//        final RequestMatcher authMatcher = request -> {
+//            final var uri = request.getRequestURI();
+//            return uri != null && uri.startsWith("/api/auth/");
+//        };
+//
+//        http.csrf(csrf -> csrf.ignoringRequestMatchers(h2ConsoleMatcher, authMatcher))
+//                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+//                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+//                .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/login")
+//                        .permitAll()
+//                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/api/docs/**")
+//                        .permitAll()
+//                        .requestMatchers("/actuator/health")
+//                        .permitAll()
+//                        .requestMatchers(h2ConsoleMatcher)
+//                        .permitAll()
+//                        .requestMatchers(HttpMethod.GET, "/api/reservations/slots")
+//                        .permitAll()
+//                        .anyRequest()
+//                        .authenticated())
+//                .oauth2ResourceServer(resourceServer -> resourceServer
+//                        .jwt(jwt -> jwt.decoder(jwtDecoder).jwtAuthenticationConverter(jwtAuthenticationConverter()))
+//                        .authenticationEntryPoint((request, response, authException) ->
+//                                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED)))
+//                .httpBasic(httpBasic -> httpBasic.disable())
+//                .formLogin(form -> form.disable());
+//
+//        return http.build();
+//    }
+//
+//    @Bean
+//    public JwtDecoder jwtDecoder(final JwtProperties properties) {
+//        final SecretKey secretKey = new SecretKeySpec(properties.secretBytes(), "HmacSHA256");
+//        return NimbusJwtDecoder.withSecretKey(secretKey)
+//                .macAlgorithm(MacAlgorithm.HS256)
+//                .build();
+//    }
+//
+//    @Bean
+//    public JwtEncoder jwtEncoder(final JwtProperties properties) {
+//        return new NimbusJwtEncoder(new ImmutableSecret<>(properties.secretBytes()));
+//    }
+//
+//    @Bean
+//    public PasswordEncoder passwordEncoder() {
+//        return new BCryptPasswordEncoder();
+//    }
+//
+//    @Bean
+//    public AuthenticationManager authenticationManager(final AuthenticationConfiguration configuration)
+//            throws Exception {
+//        return configuration.getAuthenticationManager();
+//    }
+//
+//    @Bean
+//    public JwtAuthenticationConverter jwtAuthenticationConverter() {
+//        final var authoritiesConverter = new JwtGrantedAuthoritiesConverter();
+//        authoritiesConverter.setAuthoritiesClaimName("roles");
+//        authoritiesConverter.setAuthorityPrefix("");
+//
+//        final var converter = new JwtAuthenticationConverter();
+//        converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
+//        return converter;
+//    }
 }

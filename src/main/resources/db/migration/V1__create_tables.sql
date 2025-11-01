@@ -1,6 +1,6 @@
 CREATE TABLE users
 (
-    id         SERIAL PRIMARY KEY,
+    id         BIGSERIAL PRIMARY KEY,
 
     username   VARCHAR(255) NOT NULL UNIQUE,
     email      VARCHAR(255) NOT NULL UNIQUE,
@@ -11,27 +11,25 @@ CREATE TABLE users
 );
 
 
-CREATE TABLE available_slots
+CREATE TABLE slots
 (
-    id          SERIAL PRIMARY KEY,
+    id          BIGSERIAL PRIMARY KEY,
 
     is_reserved BOOLEAN     NOT NULL DEFAULT FALSE,
 
     start_time  TIMESTAMPTZ NOT NULL,
-    end_time    TIMESTAMPTZ NOT NULL,
+    end_time    TIMESTAMPTZ NOT NULL
 );
 
-CREATE INDEX idx_available_slots_start_time ON available_slots (start_time);
-CREATE INDEX idx_available_slots_reserved_start_time ON available_slots (is_reserved, start_time);
+CREATE INDEX idx_slots_start_time ON slots (start_time);
+CREATE INDEX idx_slots_reserved_start_time ON slots (is_reserved, start_time);
 
 CREATE TABLE reservations
 (
-    id           SERIAL PRIMARY KEY,
-    user_id      BIGINT      NOT NULL REFERENCES users (id),
-    slot_id      BIGINT      NOT NULL UNIQUE REFERENCES available_slots (id),
-    status       VARCHAR(32) NOT NULL,
-    created_at   TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    cancelled_at TIMESTAMPTZ
+    slot_id    BIGINT PRIMARY KEY REFERENCES slots (id),
+
+    user_id    BIGINT      NOT NULL REFERENCES users (id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_reservations_user_id ON reservations (user_id);

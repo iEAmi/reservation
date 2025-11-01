@@ -15,7 +15,7 @@ import lombok.experimental.FieldNameConstants;
 @FieldNameConstants
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public final class SlotId implements Serializable {
+public class SlotId  {
     private long id;
 
     @JsonCreator
@@ -24,7 +24,7 @@ public final class SlotId implements Serializable {
     }
 
     @JsonValue
-    private Long toLong() {
+    public Long toLong() {
         return id;
     }
 

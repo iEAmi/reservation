@@ -15,11 +15,11 @@ import org.hibernate.annotations.UpdateTimestamp;
 @Getter(AccessLevel.PACKAGE)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@SequenceGenerator(name = "users_seq", sequenceName = "users_seq", allocationSize = 1)
+@SequenceGenerator(name = "users_id_seq", sequenceName = "users_id_seq", allocationSize = 1)
 class User {
 
     @EmbeddedId
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "users_seq")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "users_id_seq")
     @Column(name = "id", nullable = false)
     private UserId id;
 
