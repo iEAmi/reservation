@@ -8,9 +8,8 @@ import java.util.ArrayList;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 
-//@Component
+// @Component
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class SlotDataInitializer implements CommandLineRunner {
     private final Clock clock;

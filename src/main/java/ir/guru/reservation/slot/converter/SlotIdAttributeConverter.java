@@ -1,7 +1,6 @@
 package ir.guru.reservation.slot.converter;
 
 import ir.guru.reservation.slot.SlotId;
-import ir.guru.reservation.user.EmailAddress;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 import org.springframework.lang.Nullable;

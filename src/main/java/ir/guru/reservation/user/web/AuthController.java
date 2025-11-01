@@ -1,7 +1,6 @@
 package ir.guru.reservation.user.web;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import ir.guru.reservation.configuration.security.JwtProperties;
 import ir.guru.reservation.configuration.security.TokenService;
 import ir.guru.reservation.exception.HttpResponseRuntimeException;
@@ -16,12 +15,10 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 
-//@RestController
-//@Tag(name = "Authentication")
-//@RequestMapping("/api/auth")
+// @RestController
+// @Tag(name = "Authentication")
+// @RequestMapping("/api/auth")
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class AuthController {
     private final TokenService tokenService;

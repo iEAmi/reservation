@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -58,8 +57,6 @@ class RestExceptionHandlerIntegrationTest {
                 .andExpect(jsonPath("$.message").value("An unexpected error occurred"))
                 .andExpect(jsonPath("$.field").doesNotExist());
     }
-
-
 }
 
 @RestController
@@ -81,5 +78,7 @@ class TestController {
         throw new IllegalStateException("boom");
     }
 }
- record ValidationRequest(
-        @JsonProperty("value") @NotBlank(message = "test.validation.required") String value) {}
+
+record ValidationRequest(
+        @JsonProperty("value") @NotBlank(message = "test.validation.required")
+        String value) {}

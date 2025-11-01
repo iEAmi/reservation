@@ -5,9 +5,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Component;
 
-//@Component
+// @Component
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 final class UserDataInitializer implements CommandLineRunner {
     private final UserRepository userRepository;

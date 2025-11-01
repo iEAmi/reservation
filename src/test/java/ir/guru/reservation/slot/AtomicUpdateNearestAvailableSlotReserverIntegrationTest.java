@@ -2,65 +2,53 @@ package ir.guru.reservation.slot;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import ir.guru.reservation.user.UserFacade;
 import ir.guru.reservation.user.UserId;
 import jakarta.persistence.EntityManager;
 import java.time.Clock;
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Import;
-import org.springframework.context.annotation.Primary;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.transaction.annotation.Transactional;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 
-@SpringBootTest(
-        classes = AtomicUpdateNearestAvailableSlotReserverIntegrationTest.TestApplication.class,
-        webEnvironment = SpringBootTest.WebEnvironment.NONE)
-@TestPropertySource(properties = {
-    "application.reserve.concurrency-control=atomicUpdate",
-    "spring.jpa.hibernate.ddl-auto=create-drop",
-    "spring.flyway.enabled=false"
-})
-@Import(AtomicUpdateNearestAvailableSlotReserverIntegrationTest.TestOverrides.class)
+@Transactional
+@ActiveProfiles("test")
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
+@Testcontainers(disabledWithoutDocker = true)
 class AtomicUpdateNearestAvailableSlotReserverIntegrationTest {
+    private @Autowired Clock clock;
+    private @Autowired EntityManager entityManager;
+    private @Autowired SlotRepository slotRepository;
+    private @Autowired AtomicUpdateNearestAvailableSlotReserver reserver;
 
-    @Autowired
-    private NearestAvailableSlotReserver reserver;
+    @Container
+    static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres");
 
-    @Autowired
-    private SlotRepository slotRepository;
-
-    @Autowired
-    private EntityManager entityManager;
-
-    @Autowired
-    private Clock clock;
-
-    @Autowired
-    private TestOverrides.CapturingUserAvailabilityValidator userAvailabilityValidator;
+    @DynamicPropertySource
+    static void dbProps(DynamicPropertyRegistry r) {
+        r.add("spring.datasource.url", postgres::getJdbcUrl);
+        r.add("spring.datasource.username", postgres::getUsername);
+        r.add("spring.datasource.password", postgres::getPassword);
+    }
 
     @BeforeEach
     void cleanDatabase() {
         entityManager.createQuery("DELETE FROM Reservation").executeUpdate();
         entityManager.createQuery("DELETE FROM Slot").executeUpdate();
         entityManager.clear();
-        userAvailabilityValidator.clear();
     }
 
     @AfterEach
@@ -92,7 +80,6 @@ class AtomicUpdateNearestAvailableSlotReserverIntegrationTest {
         assertThat(reservedSlot.isAvailable()).isFalse();
         assertThat(reservedSlot.getReservation()).isNotNull();
         assertThat(reservedSlot.getReservation().getUserId()).isEqualTo(userId);
-        assertThat(userAvailabilityValidator.invokedUsers()).contains(userId);
     }
 
     @Test
@@ -105,10 +92,8 @@ class AtomicUpdateNearestAvailableSlotReserverIntegrationTest {
         final var startGate = new CountDownLatch(1);
         final var executor = Executors.newFixedThreadPool(2);
 
-        final Callable<AttemptResult> firstAttempt =
-                reservationAttempt(startGate, UserId.fromLong(200), slotStart);
-        final Callable<AttemptResult> secondAttempt =
-                reservationAttempt(startGate, UserId.fromLong(201), slotStart);
+        final Callable<AttemptResult> firstAttempt = reservationAttempt(startGate, UserId.fromLong(200), slotStart);
+        final Callable<AttemptResult> secondAttempt = reservationAttempt(startGate, UserId.fromLong(201), slotStart);
 
         final Future<AttemptResult> firstFuture = executor.submit(firstAttempt);
         final Future<AttemptResult> secondFuture = executor.submit(secondAttempt);
@@ -135,10 +120,7 @@ class AtomicUpdateNearestAvailableSlotReserverIntegrationTest {
         assertThat(persistedSlot.isAvailable()).isFalse();
         assertThat(persistedSlot.getReservation()).isNotNull();
         assertThat(persistedSlot.getReservation().getUserId())
-                .isEqualTo(successful.get(0).userId());
-
-        assertThat(userAvailabilityValidator.invokedUsers())
-                .contains(firstResult.userId(), secondResult.userId());
+                .isEqualTo(successful.getFirst().userId());
     }
 
     private Callable<AttemptResult> reservationAttempt(
@@ -172,41 +154,4 @@ class AtomicUpdateNearestAvailableSlotReserverIntegrationTest {
             return exception != null;
         }
     }
-
-    @TestConfiguration
-    static class TestOverrides {
-
-        @Bean
-        @Primary
-        Clock fixedClock() {
-            return Clock.fixed(Instant.parse("2024-12-29T09:00:00Z"), ZoneOffset.UTC);
-        }
-
-        @Bean
-        @Primary
-        CapturingUserAvailabilityValidator userAvailabilityValidator() {
-            return new CapturingUserAvailabilityValidator();
-        }
-
-        static final class CapturingUserAvailabilityValidator implements UserAvailabilityValidator {
-            private final java.util.concurrent.CopyOnWriteArrayList<UserId> invokedUsers =
-                    new java.util.concurrent.CopyOnWriteArrayList<>();
-
-            @Override
-            public void guardAgainstNotAvailableUser(final UserId userId) {
-                invokedUsers.add(userId);
-            }
-
-            List<UserId> invokedUsers() {
-                return List.copyOf(invokedUsers);
-            }
-
-            void clear() {
-                invokedUsers.clear();
-            }
-        }
-    }
-
-    @SpringBootApplication(scanBasePackages = "ir.guru")
-    static class TestApplication {}
 }

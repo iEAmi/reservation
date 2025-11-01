@@ -48,11 +48,11 @@ class AtomicUpdateNearestAvailableSlotReserverTest {
     @Mock
     private UserAvailabilityValidator userAvailabilityValidator;
 
-    private NearestAvailableSlotReserver.AtomicUpdateNearestAvailableSlotReserver reserver;
+    private AtomicUpdateNearestAvailableSlotReserver reserver;
 
     @BeforeEach
     void setUp() {
-        reserver = new NearestAvailableSlotReserver.AtomicUpdateNearestAvailableSlotReserver(
+        reserver = new AtomicUpdateNearestAvailableSlotReserver(
                 CLOCK, entityManager, slotRepository, userAvailabilityValidator);
     }
 
@@ -62,7 +62,8 @@ class AtomicUpdateNearestAvailableSlotReserverTest {
         final var slotId = slot.getId();
 
         given(entityManager.createQuery(anyString(), eq(Slot.class))).willReturn(selectQuery);
-        given(selectQuery.setParameter(eq("startTime"), any(LocalDateTime.class))).willReturn(selectQuery);
+        given(selectQuery.setParameter(eq("startTime"), any(LocalDateTime.class)))
+                .willReturn(selectQuery);
         given(selectQuery.setMaxResults(anyInt())).willReturn(selectQuery);
         given(selectQuery.getResultList()).willReturn(List.of(slot));
 
@@ -88,7 +89,8 @@ class AtomicUpdateNearestAvailableSlotReserverTest {
         final var preferredStart = LocalDateTime.now(CLOCK).plusHours(1);
 
         given(entityManager.createQuery(anyString(), eq(Slot.class))).willReturn(selectQuery);
-        given(selectQuery.setParameter(eq("startTime"), any(LocalDateTime.class))).willReturn(selectQuery);
+        given(selectQuery.setParameter(eq("startTime"), any(LocalDateTime.class)))
+                .willReturn(selectQuery);
         given(selectQuery.setMaxResults(anyInt())).willReturn(selectQuery);
         given(selectQuery.getResultList()).willReturn(List.of());
 
@@ -107,7 +109,8 @@ class AtomicUpdateNearestAvailableSlotReserverTest {
         final var preferredStart = LocalDateTime.now(CLOCK).plusMinutes(30);
 
         given(entityManager.createQuery(anyString(), eq(Slot.class))).willReturn(selectQuery);
-        given(selectQuery.setParameter(eq("startTime"), any(LocalDateTime.class))).willReturn(selectQuery);
+        given(selectQuery.setParameter(eq("startTime"), any(LocalDateTime.class)))
+                .willReturn(selectQuery);
         given(selectQuery.setMaxResults(anyInt())).willReturn(selectQuery);
         given(selectQuery.getResultList()).willReturn(List.of(slot));
 
