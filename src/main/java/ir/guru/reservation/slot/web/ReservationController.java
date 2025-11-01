@@ -24,7 +24,10 @@ import org.springframework.web.bind.annotation.*;
 final class ReservationController {
     private final SlotFacade slotFacade;
 
-    @PostMapping(value = "/reserve",consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(
+            value = "/reserve",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     private ReserveResponse reserve(@Valid @RequestBody final ReserveRequest request) {
         try {
