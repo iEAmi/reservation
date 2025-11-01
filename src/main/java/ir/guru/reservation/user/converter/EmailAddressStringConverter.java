@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 final class EmailAddressStringConverter implements Converter<String, EmailAddress> {
 
+    // TODO: write test
     @Override
     public EmailAddress convert(final String source) {
         return EmailAddress.fromString(source);

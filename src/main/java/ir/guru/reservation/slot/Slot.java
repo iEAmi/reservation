@@ -47,20 +47,24 @@ class Slot {
         return new Slot(null, startTime, endTime, null, false);
     }
 
+    // TODO: write test
     void reserve(final UserId userId) {
         this.reservation = Reservation.reservedNow(this, userId);
         this.reserved = true;
     }
 
+    // TODO: write test
     void cancelReservation() {
         this.reservation = null;
         this.reserved = false;
     }
 
+    // TODO: write test
     boolean isAvailable() {
         return !this.reserved;
     }
 
+    // TODO: write test
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Slot slot)) return false;

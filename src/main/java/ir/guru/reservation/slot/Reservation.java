@@ -34,6 +34,7 @@ class Reservation {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    // TODO: write test
     static Reservation reservedNow(final Slot slot, final UserId userId) {
         final var now = LocalDateTime.now();
         return new Reservation(slot.getId(), slot, userId, now);

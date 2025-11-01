@@ -19,15 +19,15 @@ public final class SlotFacade {
         return AvailableSlotsXerox.fromEntities(slots);
     }
 
-    public void cancelReservation(SlotId slotId) throws SlotNotFoundException {
+    public void cancelReservation(final SlotId slotId) throws SlotNotFoundException {
         cancelReservationService.cancelReservation(slotId);
     }
 
-    public void cancelReservation(SlotId slotId, UserId userId) throws ReservationNotFoundException {
+    public void cancelReservation(final SlotId slotId, final UserId userId) throws ReservationNotFoundException {
         cancelReservationService.cancelReservation(slotId, userId);
     }
 
-    public SlotId reserveNearestAvailableSlot(UserId userId, @Nullable LocalDateTime preferredStartTime)
+    public SlotId reserveNearestAvailableSlot(final UserId userId, @Nullable final LocalDateTime preferredStartTime)
             throws UserAvailabilityValidator.UserAvailableException, NoAvailableSlotException {
         return reserveNearestAvailableSlotService.reserveNearestAvailableSlot(userId, preferredStartTime);
     }

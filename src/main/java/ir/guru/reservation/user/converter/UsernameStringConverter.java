@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 final class UsernameStringConverter implements Converter<String, Username> {
 
+    // TODO: write test
     @Override
     public Username convert(final String source) {
         return Username.fromString(source);

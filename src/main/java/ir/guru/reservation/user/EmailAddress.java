@@ -14,6 +14,7 @@ public final class EmailAddress {
 
     private final String value;
 
+    // TODO: write test
     @JsonCreator
     public static EmailAddress fromString(final String rawValue) {
         if (rawValue.isBlank()) throw new IllegalArgumentException("Email address is required");
@@ -24,6 +25,7 @@ public final class EmailAddress {
         return new EmailAddress(normalized);
     }
 
+    // TODO: write test
     @JsonValue
     @Override
     public String toString() {

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 final class UserIdLongConverter implements Converter<Long, UserId> {
 
+    // TODO: write test
     @Override
     public UserId convert(Long source) {
         return UserId.fromLong(source);

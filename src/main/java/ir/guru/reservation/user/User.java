@@ -2,6 +2,8 @@ package ir.guru.reservation.user;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.Objects;
+
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -39,12 +41,21 @@ class User {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    // TODO: write test
     static User create(final Username username, final EmailAddress email, final Password password) {
         final var now = LocalDateTime.now();
         return new User(null, username, email, password, now, now);
     }
 
-    public void changePassword(final Password newPassword) {
-        password = newPassword;
+    // TODO: write test
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof User user)) return false;
+        return Objects.equals(id, user.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }

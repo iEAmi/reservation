@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 final class UseFacadeValidator implements UserAvailabilityValidator {
     private final UserFacade userFacade;
 
+    // TODO: write test
     @Override
     public void guardAgainstNotAvailableUser(final UserId userId) throws UserAvailableException {
         final var isUserAvailable = userFacade.availableById(userId);
