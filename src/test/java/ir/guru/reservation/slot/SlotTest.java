@@ -31,7 +31,8 @@ final class SlotTest {
 
     @Test
     void cancelReservationClearsReservationState() {
-        final Slot slot = Slot.newAvailable(LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        final Slot slot =
+                Slot.newAvailable(LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         setField(slot, "id", SlotId.fromLong(2L));
         slot.reserve(Instancio.create(UserId.class));
 
@@ -43,7 +44,8 @@ final class SlotTest {
 
     @Test
     void isAvailableReflectsReservationStatus() {
-        final Slot slot = Slot.newAvailable(LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        final Slot slot =
+                Slot.newAvailable(LocalDateTime.now(), LocalDateTime.now().plusHours(1));
 
         assertThat(slot.isAvailable()).isTrue();
         slot.reserve(Instancio.create(UserId.class));

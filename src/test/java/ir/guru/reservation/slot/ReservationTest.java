@@ -12,7 +12,8 @@ final class ReservationTest {
 
     @Test
     void reservedNowCreatesReservationSnapshot() {
-        final Slot slot = Slot.newAvailable(LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        final Slot slot =
+                Slot.newAvailable(LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         final SlotId slotId = SlotId.fromLong(555L);
         setField(slot, "id", slotId);
         final UserId userId = UserId.fromLong(777L);

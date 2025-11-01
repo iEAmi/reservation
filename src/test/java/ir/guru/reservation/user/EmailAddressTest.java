@@ -21,7 +21,6 @@ final class EmailAddressTest {
 
     @Test
     void fromStringRejectsInvalidFormat() {
-        assertThatThrownBy(() -> EmailAddress.fromString("invalid-email"))
-                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> EmailAddress.fromString("invalid-email")).isInstanceOf(IllegalArgumentException.class);
     }
 }

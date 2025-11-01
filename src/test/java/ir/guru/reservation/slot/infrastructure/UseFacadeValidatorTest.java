@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.instancio.Select.field;
 
 import ir.guru.reservation.slot.UserAvailabilityValidator.UserAvailableException;
 import ir.guru.reservation.user.UserFacade;
