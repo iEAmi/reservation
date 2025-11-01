@@ -22,6 +22,7 @@ repositories {
 spotless {
     java {
         palantirJavaFormat('2.81.0')
+        removeUnusedImports()
     }
 }
 
